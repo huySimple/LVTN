@@ -1,0 +1,141 @@
+.crud-form-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg, 14px);
+    border: 1px solid var(--border-color, #e2e8f0);
+    box-shadow: var(--shadow-sm, 0 2px 8px rgba(15, 23, 42, 0.04));
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.crud-form-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.crud-form-header h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary, #0284c7);
+    margin: 0;
+}
+
+.crud-form-body {
+    padding: 20px 24px;
+}
+
+.crud-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+@media (max-width: 1024px) {
+    .crud-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .crud-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.crud-full {
+    grid-column: 1 / -1;
+}
+
+.crud-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 5px;
+}
+
+.crud-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #0f172a;
+    background: #ffffff;
+}
+
+.crud-control:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.crud-actions {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-crud-save {
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-crud-cancel {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: none;
+}
+
+.crud-btn-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.btn-crud-edit {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-crud-delete {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-crud-edit:hover,
+.btn-crud-delete:hover,
+.btn-crud-save:hover {
+    opacity: 0.9;
+}

@@ -1,0 +1,1205 @@
+:root {
+    --primary: #0284c7;
+    --primary-hover: #0369a1;
+    --primary-light: #e0f2fe;
+    --sidebar-bg: #0f172a;
+    --sidebar-text: #cbd5e1;
+    --bg-body: #f8fafc;
+    --surface: #ffffff;
+    --border-color: #e2e8f0;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --info-blue: #0284c7;
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+    --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.05);
+    --transition: all 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   3.1. SIDEBAR TRÁI (260px cố định, nền trắng đồng bộ)
+========================================== */
+.lt-sidebar {
+    width: 260px;
+    background-color: #ffffff;
+    border-right: 1px solid var(--border-color);
+    color: var(--text-main);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.lt-sidebar-brand {
+    height: 65px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.lt-brand-text h1 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.lt-brand-text span {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    display: block;
+}
+
+.lt-sidebar-menu {
+    flex: 1;
+    overflow-y: auto;
+    list-style: none;
+    padding: 20px 14px;
+}
+
+.lt-menu-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #94a3b8;
+    padding: 12px 14px 6px;
+}
+
+.lt-menu-item {
+    margin-bottom: 4px;
+}
+
+.lt-menu-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+}
+
+.lt-menu-link:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.lt-menu-link.active {
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.lt-menu-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.lt-menu-link.active .lt-menu-badge {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.lt-menu-badge.badge-amber {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.lt-sidebar-footer {
+    padding: 16px 18px;
+    border-top: 1px solid var(--border-color);
+    background: #fafbfc;
+}
+
+.lt-user-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.lt-user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lt-user-meta h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.lt-user-meta p {
+    font-size: 11px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.lt-footer-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-lt-home {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-light);
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.btn-lt-logout {
+    width: 100%;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fee2e2;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-lt-logout:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* ==========================================
+   MAIN CONTENT & TOP HEADER
+========================================== */
+.lt-main {
+    margin-left: 260px;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.lt-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 95;
+    height: 72px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.lt-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-mobile-menu {
+    display: none;
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.lt-page-title h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.lt-live-clock {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.lt-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lt-search-box {
+    position: relative;
+    width: 280px;
+}
+
+.lt-search-input {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--bg-body);
+    font-size: 13px;
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+.lt-search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.btn-top-outline {
+    padding: 9px 14px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--primary);
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-top-outline:hover {
+    background: var(--primary-light);
+}
+
+.btn-top-primary {
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+}
+
+.btn-top-primary:hover {
+    background: var(--primary-hover);
+}
+
+/* ==========================================
+   3.2. HÀNG THẺ THỐNG KÊ NHANH (4 KPI CARDS)
+========================================== */
+.lt-content {
+    padding: 22px 26px 48px;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.kpi-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--border-color);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.kpi-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.kpi-card.active-filter {
+    border-color: var(--primary);
+    background: #f4fbfc;
+}
+
+.kpi-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+}
+
+.kpi-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    margin-bottom: 6px;
+}
+
+.kpi-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kpi-card.kpi-waiting .kpi-value {
+    color: #b45309;
+}
+
+.kpi-card.kpi-inroom .kpi-value {
+    color: #0369a1;
+}
+
+.kpi-card.kpi-done .kpi-value {
+    color: #047857;
+}
+
+/* ==========================================
+   3.3. KHU VỰC LÀM VIỆC CHÍNH (65% Trái / 35% Phải)
+========================================== */
+.workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(340px, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.queue-panel-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.queue-filter-bar {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #fcfdfe;
+}
+
+.status-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.status-tab-btn {
+    padding: 7px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.status-tab-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.status-tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.tab-count {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.08);
+    font-variant-numeric: tabular-nums;
+}
+
+.status-tab-btn.active .tab-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.filter-select-room {
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    background: var(--surface);
+}
+
+/* Queue Table */
+.queue-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: calc(100vh - 290px);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.queue-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.queue-table thead tr {
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.queue-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f8fafc;
+}
+
+.queue-table th,
+.queue-table td {
+    padding: 13px 16px;
+    vertical-align: middle;
+}
+
+.queue-row {
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.queue-row:hover {
+    background-color: #f8fafc;
+}
+
+.queue-row.selected-row {
+    background-color: var(--primary-light);
+    box-shadow: inset 4px 0 0 var(--primary);
+}
+
+.col-phieu-code {
+    font-weight: 800;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+.col-time {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.stt-badge {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.patient-name-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+}
+
+.patient-name-line strong {
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.badge-loai {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    text-transform: uppercase;
+}
+
+.badge-dat-truoc {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.badge-vang-lai {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.badge-allergy-warn {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+}
+
+.patient-sub-line {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.doc-cell-flex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.doc-mini-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+/* Semantic Status Pills (Mục 2) */
+.status-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pill-choden {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.pill-chokham {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.pill-dangkham {
+    background: #f0f9ff;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+}
+
+.pill-hoanthanh {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.pill-dahuy {
+    background: #fef2f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+}
+
+/* Quick Action Buttons */
+.btn-quick-action {
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-qa-checkin {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-qa-call {
+    background: var(--info-blue);
+    color: #ffffff;
+}
+
+.btn-qa-detail {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+/* ==========================================
+   CỘT PHẢI: BẢNG CHI TIẾT TIẾP NHẬN & PHÂN LUỒNG
+========================================== */
+.detail-panel-sticky {
+    position: sticky;
+    top: 88px;
+}
+
+.detail-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--primary);
+    box-shadow: var(--shadow-card);
+    padding: 20px 22px;
+    max-height: calc(100vh - 108px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.detail-card::-webkit-scrollbar,
+.queue-table-wrap::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.detail-card::-webkit-scrollbar-thumb,
+.queue-table-wrap::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 6px;
+}
+
+.detail-card::-webkit-scrollbar-thumb:hover,
+.queue-table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.detail-header h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.admin-info-box {
+    background: var(--bg-body);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+
+.admin-info-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.admin-patient-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.admin-patient-code {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+}
+
+.admin-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    font-size: 12px;
+}
+
+.admin-meta-item span {
+    color: var(--text-muted);
+}
+
+.admin-meta-item strong {
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Hộp cảnh báo dị ứng */
+.allergy-alert-box {
+    background: #fef2f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: none;
+}
+
+.detail-section-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin: 14px 0 10px;
+}
+
+.form-field {
+    margin-bottom: 10px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+}
+
+.lt-input,
+.lt-select,
+.lt-textarea {
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 13px;
+    color: var(--text-main);
+    background: #ffffff;
+}
+
+.lt-input:focus,
+.lt-select:focus,
+.lt-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.lt-input[readonly] {
+    background: #f1f5f9;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.room-stt-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 10px;
+}
+
+/* Sinh hiệu 2x3 Grid */
+.vitals-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.vital-input-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+}
+
+.vital-bp-pair {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Cụm nút hành động Cột phải */
+.detail-action-stack {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-checkin-main {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+.btn-checkin-main:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.detail-sub-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn-print-stt {
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-print-stt:hover {
+    background: #f8fafc;
+}
+
+.btn-send-room {
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--info-blue);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-send-room:hover {
+    background: #0369a1;
+}
+
+/* ==========================================
+   3.4. MODALS (VÃNG LAI, QR, IN PHIẾU STT)
+========================================== */
+.lt-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lt-modal-backdrop.open {
+    display: flex;
+}
+
+.lt-modal-box {
+    background: var(--surface);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+}
+
+.lt-modal-box.modal-sm {
+    max-width: 440px;
+}
+
+.lt-modal-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lt-modal-header h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.btn-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.lt-modal-body {
+    padding: 20px 22px;
+}
+
+.modal-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.modal-col-full {
+    grid-column: 1 / -1;
+}
+
+.existing-patient-hint {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: none;
+}
+
+.lt-modal-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Phiếu In Khổ Nhiệt 80mm */
+.thermal-ticket-preview {
+    border: 1.5px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 22px 18px;
+    text-align: center;
+    background: #ffffff;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.ticket-clinic-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-main);
+    text-transform: uppercase;
+}
+
+.ticket-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.ticket-stt-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.ticket-stt-number {
+    font-size: 46px;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1.1;
+    margin: 6px 0 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ticket-room-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.ticket-meta-table {
+    width: 100%;
+    text-align: left;
+    font-size: 12px;
+    border-top: 1px dashed #cbd5e1;
+    border-bottom: 1px dashed #cbd5e1;
+    padding: 10px 0;
+    margin-bottom: 12px;
+}
+
+.ticket-meta-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.ticket-footer-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* ==========================================
+   @MEDIA PRINT (Chỉ in vùng phiếu thứ tự 80mm)
+========================================== */
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    #printTicketArea,
+    #printTicketArea * {
+        visibility: visible !important;
+    }
+
+    #printTicketArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 80mm !important;
+        max-width: 80mm !important;
+        margin: 0 !important;
+        padding: 4mm !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media (max-width: 1180px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-panel-sticky {
+        position: static;
+    }
+
+    .detail-card,
+    .queue-table-wrap {
+        max-height: none;
+        overflow-y: visible;
+    }
+}
+
+@media (max-width: 900px) {
+    .lt-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .lt-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .lt-main {
+        margin-left: 0;
+    }
+
+    .btn-mobile-menu {
+        display: inline-block;
+    }
+
+    .lt-topbar {
+        height: auto;
+        padding: 12px 16px;
+        flex-wrap: wrap;
+    }
+
+    .lt-topbar-right {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .lt-search-box {
+        flex: 1;
+        min-width: 180px;
+    }
+}

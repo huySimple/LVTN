@@ -1,0 +1,99 @@
+.admin-page-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.admin-page-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-page-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.admin-page-count {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table thead tr {
+    background-color: #f8fafc;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px 20px;
+}
+
+.admin-table tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.cell-code {
+    font-weight: 600;
+}
+
+.cell-subtext {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.cell-price {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.stock-low {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.stock-normal {
+    font-weight: 600;
+}
+
+.badge-active {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.empty-row {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 30px !important;
+}
