@@ -18,6 +18,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => CheckRole::class,
         ]);
 
+        $middleware->validateCsrfTokens(except: [
+            'api/payment/payos-webhook',
+        ]);
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

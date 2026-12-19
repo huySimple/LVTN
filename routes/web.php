@@ -21,6 +21,7 @@ use App\Http\Controllers\LuongController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BenhNhan\DatLichController;
 use App\Http\Controllers\LeTan\TiepNhanController;
+use App\Http\Controllers\PaymentQrController;
 // ======================================
 // PHỤC VỤ FILE CSS TỪ RESOURCES/CSS
 // ======================================
@@ -54,6 +55,12 @@ Route::get('/', function () {
     return view('home', compact('dichVus', 'bacSis'));
 })->name('home');
 
+
+// ======================================
+// PAYOS WEBHOOK (TỰ ĐỘNG CẬP NHẬT TRẠNG THÁI THANH TOÁN)
+// ======================================
+Route::post('/api/payment/payos-webhook', [PaymentQrController::class, 'handleWebhook'])
+    ->name('api.payment.payos.webhook');
 
 // ======================================
 // AUTHENTICATION
@@ -137,6 +144,8 @@ Route::middleware(['auth', 'role:admin'])
 
         // Quản lý thanh toán
         Route::resource('thanh-toan', ThanhToanController::class);
+        Route::post('/thanh-toan/{id}/payos/sync', [PaymentQrController::class, 'syncStatus'])
+            ->name('thanh-toan.payos.sync');
 
         // Quản lý thông báo
         Route::resource('thong-bao', ThongBaoController::class);
@@ -243,6 +252,8 @@ Route::middleware(['auth', 'role:letan'])
 
         // Thanh toán
         Route::resource('thanh-toan', ThanhToanController::class);
+        Route::post('/thanh-toan/{id}/payos/sync', [PaymentQrController::class, 'syncStatus'])
+            ->name('thanh-toan.payos.sync');
 
         // Lịch sử lịch hẹn
         Route::resource('lich-su-lich-hen', LichSuLichHenController::class);
@@ -306,6 +317,22 @@ Route::middleware(['auth', 'role:benhnhan'])
         // Thanh toán
         Route::get('/thanh-toan', [ThanhToanController::class, 'index'])
             ->name('thanh-toan.index');
+
+        Route::post('/thanh-toan/{id}/bien-lai', [ThanhToanController::class, 'uploadReceipt'])
+            ->name('thanh-toan.upload-receipt');
+
+        // Thanh toán tự động PayOS
+        Route::get('/thanh-toan/{id}/payos', [PaymentQrController::class, 'createPayOsLink'])
+            ->name('thanh-toan.payos.checkout');
+
+        Route::get('/thanh-toan/{id}/payos/return', [PaymentQrController::class, 'handleReturn'])
+            ->name('thanh-toan.payos.return');
+
+        Route::get('/thanh-toan/{id}/payos/cancel', [PaymentQrController::class, 'handleCancel'])
+            ->name('thanh-toan.payos.cancel');
+
+        Route::post('/thanh-toan/{id}/payos/sync', [PaymentQrController::class, 'syncStatus'])
+            ->name('thanh-toan.payos.sync');
 
         // Lịch sử khám
         Route::get('/lich-su', [LichSuLichHenController::class, 'index'])

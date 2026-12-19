@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đặt Lịch Khám Trực Tuyến - Phòng Khám Nội Tổng Quát TH</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +17,9 @@
     <!-- 3.1. TOP NAVIGATION BAR (Kế thừa từ home.blade.php) -->
     <header class="top-navbar">
         <a href="{{ route('home') }}" class="logo">
-            <div class="logo-icon">➕</div>
+            <div class="logo-icon">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo Phòng khám TH" style="width: 26px; height: 26px; object-fit: contain; filter: brightness(0) invert(1); display: block;">
+            </div>
             <span>PHÒNG KHÁM TH</span>
         </a>
 
@@ -79,7 +83,7 @@
 
     <!-- 3.2. BỐ CỤC CHÍNH 2 CỘT (66% Trái / 34% Phải) -->
     <main class="booking-container">
-        <form id="bookingForm" action="{{ route('benhnhan.dat-lich.store') }}" method="POST">
+        <form id="bookingForm" action="{{ route('benhnhan.dat-lich.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <!-- HIDDEN INPUTS ĐỒNG BỘ VỚI CSDL -->
@@ -334,74 +338,29 @@
                                 <div
                                     class="payment-option-card {{ $selectedPt === 'ChuyenKhoan' ? 'selected' : '' }}"
                                     data-method="ChuyenKhoan"
-                                    data-label="Chuyển khoản ngân hàng"
+                                    data-label="Chuyển khoản tự động (PayOS)"
                                 >
                                     <div class="payment-radio-dot"></div>
                                     <div class="payment-option-info">
-                                        <h4>Chuyển khoản ngân hàng</h4>
-                                        <p>Thanh toán qua chuyển khoản ngân hàng hoặc quét mã QR</p>
+                                        <h4>Chuyển khoản tự động (PayOS QR)</h4>
+                                        <p>Quét mã VietQR qua cổng PayOS — tự động xác nhận Đã thanh toán sau 3–5 giây</p>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="bank-transfer-info-box" id="bankTransferInfoBox" style="{{ $selectedPt === 'ChuyenKhoan' ? 'display:block;' : '' }}">
-                                <!-- MÃ QR GIẢ LẬP TRÊN THÔNG TIN TÀI KHOẢN -->
-                                <div class="qr-mock-wrapper">
-                                    <div class="qr-mock-card">
-                                        <div class="qr-mock-brand">VietQR • Quét Mã Thanh Toán</div>
-                                        <svg class="qr-mock-svg" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Mã QR chuyển khoản giả lập">
-                                            <rect width="21" height="21" fill="#ffffff"/>
-                                            <!-- Finder top-left -->
-                                            <path fill="#0f172a" d="M0,0 h7 v7 h-7 z M1,1 v5 h5 v-5 z M2,2 h3 v3 h-3 z"/>
-                                            <!-- Finder top-right -->
-                                            <path fill="#0f172a" d="M14,0 h7 v7 h-7 z M15,1 v5 h5 v-5 z M16,2 h3 v3 h-3 z"/>
-                                            <!-- Finder bottom-left -->
-                                            <path fill="#0f172a" d="M0,14 h7 v7 h-7 z M1,15 v5 h5 v-5 z M2,16 h3 v3 h-3 z"/>
-                                            <!-- Timing & simulated QR data modules -->
-                                            <path fill="#0f172a" d="
-                                                M8,0 h1 v1 h-1 z M10,0 h2 v1 h-2 z M9,1 h1 v2 h-1 z M12,1 h1 v1 h-1 z
-                                                M8,2 h1 v2 h-1 z M11,2 h2 v1 h-2 z M10,3 h1 v2 h-1 z M12,4 h1 v2 h-1 z
-                                                M8,5 h2 v1 h-2 z M11,5 h1 v2 h-1 z M6,6 h1 v1 h-1 z M8,6 h1 v1 h-1 z M10,6 h1 v1 h-1 z M12,6 h1 v1 h-1 z
-                                                M0,8 h2 v1 h-2 z M3,8 h2 v1 h-2 z M6,8 h1 v2 h-1 z M8,8 h2 v1 h-2 z M11,8 h3 v1 h-3 z M15,8 h2 v1 h-2 z M19,8 h2 v1 h-2 z
-                                                M1,9 h1 v2 h-1 z M4,9 h2 v1 h-2 z M9,9 h2 v2 h-2 z M13,9 h2 v1 h-2 z M17,9 h2 v2 h-2 z
-                                                M0,10 h1 v2 h-1 z M2,10 h2 v1 h-2 z M6,10 h2 v1 h-2 z M12,10 h1 v2 h-1 z M15,10 h2 v1 h-2 z M20,10 h1 v2 h-1 z
-                                                M1,11 h2 v1 h-2 z M5,11 h1 v2 h-1 z M8,11 h1 v2 h-1 z M10,11 h2 v1 h-2 z M14,11 h2 v2 h-2 z M18,11 h2 v1 h-2 z
-                                                M0,12 h2 v1 h-2 z M3,12 h2 v1 h-2 z M6,12 h1 v1 h-1 z M9,12 h2 v1 h-2 z M12,12 h2 v1 h-2 z M16,12 h1 v2 h-1 z M19,12 h2 v1 h-2 z
-                                                M8,13 h1 v2 h-1 z M11,13 h2 v1 h-2 z M15,13 h1 v1 h-1 z M17,13 h2 v1 h-2 z
-                                                M9,14 h2 v1 h-2 z M12,14 h3 v1 h-3 z M16,14 h2 v2 h-2 z M19,14 h2 v1 h-2 z
-                                                M8,15 h1 v2 h-1 z M10,15 h2 v2 h-2 z M13,15 h2 v1 h-2 z M18,15 h1 v2 h-1 z
-                                                M9,16 h1 v2 h-1 z M12,16 h1 v2 h-1 z M14,16 h2 v2 h-2 z M20,16 h1 v2 h-1 z
-                                                M8,17 h1 v1 h-1 z M11,17 h1 v2 h-1 z M17,17 h2 v1 h-2 z
-                                                M8,18 h2 v2 h-2 z M12,18 h2 v1 h-2 z M15,18 h2 v2 h-2 z M18,18 h3 v1 h-3 z
-                                                M10,19 h2 v2 h-2 z M13,19 h2 v2 h-2 z M17,19 h1 v2 h-1 z M19,19 h2 v2 h-2 z
-                                                M8,20 h1 v1 h-1 z M16,20 h1 v1 h-1 z
-                                            "/>
-                                        </svg>
-                                        <div class="qr-mock-caption">Mã QR  — Vietcombank</div>
-                                    </div>
-                                </div>
-
-                                <!-- THÔNG TIN TÀI KHOẢN NGÂN HÀNG -->
                                 <div class="bank-details-list">
                                     <div class="bank-detail-item">
-                                        <span>Ngân hàng thụ hưởng</span>
-                                        <strong>Vietcombank (VCB)</strong>
+                                        <span>Cổng thanh toán</span>
+                                        <strong>PayOS • VietQR 24/7 (0đ phí)</strong>
                                     </div>
                                     <div class="bank-detail-item">
-                                        <span>Số tài khoản</span>
-                                        <strong class="tabular-nums">0123456789</strong>
-                                    </div>
-                                    <div class="bank-detail-item">
-                                        <span>Chủ tài khoản</span>
-                                        <strong>PHONG KHAM NOI TONG QUAT TH</strong>
-                                    </div>
-                                    <div class="bank-detail-item">
-                                        <span>Số tiền dự kiến</span>
+                                        <span>Số tiền thanh toán</span>
                                         <strong class="tabular-nums bank-detail-amount" id="qrTransferAmount">0 VNĐ</strong>
                                     </div>
                                     <div class="bank-detail-item full-row">
-                                        <span>Nội dung chuyển khoản</span>
-                                        <strong>{{ $user->HoTen }} - {{ $user->SoDienThoai ?: 'SDT' }} Dat lich kham</strong>
+                                        <span>Cách thức hoạt động</span>
+                                        <strong>Sau khi nhấn "Xác nhận đặt lịch", hệ thống sẽ tự động mở trang mã QR PayOS. Ngay khi chuyển khoản xong, trạng thái hóa đơn sẽ tự động cập nhật sang "Đã thanh toán".</strong>
                                     </div>
                                 </div>
                             </div>
@@ -508,6 +467,7 @@
                 serviceId: inputMaDichVu.value || '',
                 serviceName: '',
                 serviceDuration: 30,
+                servicePrice: 0,
                 servicePriceFormatted: '0 VNĐ',
                 doctorId: inputMaBacSi.value || '',
                 doctorName: '',
@@ -548,6 +508,7 @@
                     state.serviceId = card.getAttribute('data-id');
                     state.serviceName = card.getAttribute('data-name');
                     state.serviceDuration = parseInt(card.getAttribute('data-duration') || '30', 10);
+                    state.servicePrice = Math.round(parseFloat(card.getAttribute('data-price') || '0')) || 0;
                     state.servicePriceFormatted = card.getAttribute('data-price-formatted');
                 }
 
@@ -558,6 +519,7 @@
                     state.serviceId = card.getAttribute('data-id');
                     state.serviceName = card.getAttribute('data-name');
                     state.serviceDuration = parseInt(card.getAttribute('data-duration') || '30', 10);
+                    state.servicePrice = Math.round(parseFloat(card.getAttribute('data-price') || '0')) || 0;
                     state.servicePriceFormatted = card.getAttribute('data-price-formatted');
                     inputMaDichVu.value = state.serviceId;
 
@@ -754,6 +716,7 @@
             function updateSummaryAndValidation() {
                 // Dịch vụ
                 const qrTransferAmount = document.getElementById('qrTransferAmount');
+
                 if (state.serviceId && state.serviceName) {
                     sumService.textContent = state.serviceName;
                     sumService.classList.remove('muted');

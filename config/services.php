@@ -41,4 +41,19 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', 'http://localhost:8000/auth/google/callback'),
     ],
 
+    'vietqr' => [
+        'bank_id' => env('VIETQR_BANK_ID', 'TCB'),
+        'bank_name' => env('VIETQR_BANK_NAME', 'Techcombank (TCB)'),
+        'account_no' => env('VIETQR_ACCOUNT_NO', '19030000000000'),
+        'account_name' => env('VIETQR_ACCOUNT_NAME', 'PHONG KHAM NOI TONG QUAT TH'),
+        'template' => env('VIETQR_TEMPLATE', 'compact2'),
+    ],
+
+    'payos' => [
+        'client_id' => env('PAYOS_CLIENT_ID'),
+        'api_key' => env('PAYOS_API_KEY'),
+        'checksum_key' => env('PAYOS_CHECKSUM_KEY'),
+        'base_url' => env('PAYOS_BASE_URL', 'https://api-merchant.payos.vn'),
+    ],
+
 ];

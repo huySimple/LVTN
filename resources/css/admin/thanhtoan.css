@@ -93,6 +93,215 @@
     display: inline-block;
 }
 
+.badge-uploaded {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.tt-action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.btn-tt {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-tt-primary {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+.btn-tt-primary:hover {
+    background: #0369a1;
+}
+
+.btn-tt-outline {
+    background: #ffffff;
+    color: #0284c7;
+    border: 1px solid #0284c7;
+}
+
+.btn-tt-outline:hover {
+    background: #e0f2fe;
+}
+
+.btn-tt-success {
+    background: #059669;
+    color: #ffffff;
+}
+
+.btn-tt-success:hover {
+    background: #047857;
+}
+
+/* MODAL QR & BIÊN LAI */
+.tt-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+}
+
+.tt-modal-backdrop.open {
+    display: flex;
+}
+
+.tt-modal-box {
+    background: #ffffff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    padding: 22px 24px;
+}
+
+.tt-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tt-modal-header h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.tt-modal-close {
+    background: #f1f5f9;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    color: #475569;
+}
+
+.tt-modal-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.tt-qr-preview-wrap {
+    text-align: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.tt-qr-preview-wrap img {
+    width: 230px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 0 auto;
+    display: block;
+}
+
+.tt-bank-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.tt-bank-meta-item span {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 2px;
+}
+
+.tt-bank-meta-item strong {
+    color: #0f172a;
+}
+
+.tt-bank-meta-item.full {
+    grid-column: 1 / -1;
+}
+
+.tt-copy-btn {
+    margin-left: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0284c7;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tt-copy-btn:hover {
+    background: #e0f2fe;
+}
+
+.tt-form-group {
+    margin-bottom: 12px;
+}
+
+.tt-form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.tt-form-group input[type="file"],
+.tt-form-group input[type="text"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.tt-receipt-full-img {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
 .empty-row {
     text-align: center;
     color: var(--text-muted);

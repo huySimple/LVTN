@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\BenhNhan;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\PaymentQrController;
 use Illuminate\Http\Request;
 use App\Models\DichVu;
 use App\Models\BacSi;
@@ -224,6 +225,7 @@ class DatLichController extends Controller
             'GioHen' => 'required|string',
             'LyDoKham' => 'required|string|max:500',
             'PhuongThuc' => 'required|in:TienMat,ChuyenKhoan',
+            'AnhBienLai' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ], [
             'MaDichVu.required' => 'Vui lòng chọn gói dịch vụ khám bệnh.',
             'MaBacSi.required' => 'Vui lòng chọn bác sĩ phụ trách.',
@@ -235,6 +237,9 @@ class DatLichController extends Controller
             'LyDoKham.max' => 'Lý do khám không vượt quá 500 ký tự.',
             'PhuongThuc.required' => 'Vui lòng chọn phương thức thanh toán.',
             'PhuongThuc.in' => 'Phương thức thanh toán không hợp lệ.',
+            'AnhBienLai.image' => 'Ảnh biên lai phải là tệp hình ảnh hợp lệ.',
+            'AnhBienLai.mimes' => 'Ảnh biên lai chỉ hỗ trợ JPG, JPEG, PNG hoặc WEBP.',
+            'AnhBienLai.max' => 'Dung lượng ảnh biên lai tối đa 5MB.',
         ]);
 
         $user = Auth::user();
@@ -248,7 +253,7 @@ class DatLichController extends Controller
 
         $dichVu = DichVu::findOrFail($validated['MaDichVu']);
 
-        $lichHen = DB::transaction(function () use ($validated, $user, $benhNhan, $dichVu) {
+        $result = DB::transaction(function () use ($validated, $user, $benhNhan, $dichVu) {
             // Khóa bản ghi lịch làm việc để chống Race Condition
             $lichLamViec = LichLamViec::where('MaLichLamViec', $validated['MaLichLamViec'])
                 ->lockForUpdate()
@@ -337,7 +342,7 @@ class DatLichController extends Controller
             ]);
 
             // 3. Tạo bản ghi thanhtoan theo phương thức bệnh nhân đã chọn (TienMat hoặc ChuyenKhoan)
-            ThanhToan::create([
+            $thanhToan = ThanhToan::create([
                 'MaLichHen' => $newLichHen->MaLichHen,
                 'TienDichVu' => $dichVu->GiaTien,
                 'TienThuoc' => 0,
@@ -362,8 +367,21 @@ class DatLichController extends Controller
                 'NgayTao' => now(),
             ]);
 
-            return $newLichHen;
+            return ['lichHen' => $newLichHen, 'thanhToan' => $thanhToan];
         });
+
+        $lichHen = $result['lichHen'];
+        $thanhToan = $result['thanhToan'];
+
+        // Nếu chọn Chuyển khoản -> chuyển thẳng sang cổng PayOS để tạo QR và tự động cập nhật trạng thái
+        if ($validated['PhuongThuc'] === 'ChuyenKhoan') {
+            if (PaymentQrController::isPayOsConfigured()) {
+                return redirect()->route('benhnhan.thanh-toan.payos.checkout', $thanhToan->MaThanhToan);
+            }
+
+            return redirect()->route('benhnhan.thanh-toan.index')
+                ->with('success', "Đặt lịch thành công! Mã phiếu hẹn: {$lichHen->MaPhieuHen}. Vui lòng cấu hình khóa PayOS trong .env để thanh toán tự động.");
+        }
 
         return redirect()->route('benhnhan.lich-hen.index')
             ->with('success', "Đặt lịch khám thành công! Mã phiếu hẹn: {$lichHen->MaPhieuHen} (STT: {$lichHen->SoThuTu}).");
